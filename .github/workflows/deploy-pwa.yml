@@ -39,6 +39,16 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run build
 
+      - name: Build Haco Sub-App (/haco/)
+        env:
+          VITE_SUPABASE_URL: https://nybcarmfsnqqfuebdaoq.supabase.co
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          npm --prefix kokoroniwa-next ci || npm --prefix kokoroniwa-next install
+          npm --prefix kokoroniwa-next run build
+          mkdir -p ./dist/haco
+          cp -r ./kokoroniwa-next/dist/* ./dist/haco/
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.haco-large-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.haco-large-text p,
+.haco-large-text button,
+.haco-large-text input,
+.haco-large-text textarea {
+  font-size: 1.05rem;
+}
