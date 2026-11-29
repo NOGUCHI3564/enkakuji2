@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【解説講座】「物語×キャラ愛」を収益に変えるビジネスモデルの作り方</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for Math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- ECharts & Mermaid -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.0/dist/mermaid.min.js"></script>
+
+  <style>
+    :root {
+      --bg-desk: #f3f1f8;
+      --paper: #ffffff;
+      --ink: #2b2d42;
+      --ink-muted: #5c6278;
+      --border: #e7e4f2;
+
+      /* Pastel Palette */
+      --p-lavender: #dcd6f7;
+      --p-lavender-dark: #6b5ca5;
+      --p-mint: #d4f0e7;
+      --p-mint-dark: #2c7a67;
+      --p-coral: #ffd9d6;
+      --p-coral-dark: #c85555;
+      --p-sky: #d6ecfa;
+      --p-sky-dark: #2e6f9e;
+      --p-amber: #fff0cc;
+      --p-amber-dark: #a67118;
+      --p-pink: #fce1ee;
+      --p-pink-dark: #b44b7a;
+
+      --shadow-page: 0 12px 36px rgba(43, 45, 66, 0.08), 0 2px 8px rgba(43, 45, 66, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: linear-gradient(160deg, #f3f1f8 0%, #eef5f9 50%, #fdf3f5 100%);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      line-height: 1.82;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* A4 Book Container on PC, Fluid on Mobile */
+    .book-wrapper {
+      max-width: 210mm;
+      margin: 0 auto;
+    }
+
+    .page-sheet {
+      background: var(--paper);
+      border-radius: 18px;
+      box-shadow: var(--shadow-page);
+      padding: 22mm 20mm;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cover Sheet */
+    .cover-sheet {
+      background: linear-gradient(145deg, #ffffff 0%, #f8f6ff 45%, #fff5f7 100%);
+      padding: 26mm 22mm;
+      border-top: 8px solid #a799e0;
+    }
+
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--p-lavender);
+      color: var(--p-lavender-dark);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .cover-title {
+      font-family: "Noto Serif JP", serif;
+      font-size: 30px;
+      line-height: 1.38;
+      font-weight: 700;
+      color: #232538;
+      margin: 0 0 14px;
+    }
+
+    .cover-subtitle {
+      font-size: 16px;
+      color: var(--p-lavender-dark);
+      font-weight: 700;
+      margin: 0 0 24px;
+      line-height: 1.6;
+    }
+
+    .cover-lead {
+      background: rgba(255, 255, 255, 0.85);
+      border-left: 4px solid #a799e0;
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 28px;
+    }
+
+    /* KPI Strip on Cover */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .kpi-card {
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .kpi-card.lav { background: #f2effd; border: 1px solid var(--p-lavender); }
+    .kpi-card.mint { background: #edf9f5; border: 1px solid var(--p-mint); }
+    .kpi-card.coral { background: #fff1f0; border: 1px solid var(--p-coral); }
+    .kpi-card.sky { background: #eef7fd; border: 1px solid var(--p-sky); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Table of Contents */
+    .toc-box {
+      background: #faf9fd;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-top: 24px;
+    }
+
+    .toc-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--p-lavender-dark);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .toc-list a:hover {
+      background: var(--p-lavender);
+      color: #232538;
+    }
+
+    .toc-num {
+      font-weight: 900;
+      color: var(--p-lavender-dark);
+      min-width: 68px;
+      font-size: 12px;
+    }
+
+    /* Chapter Headings */
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .tag-lav { background: var(--p-lavender); color: var(--p-lavender-dark); }
+    .tag-mint { background: var(--p-mint); color: var(--p-mint-dark); }
+    .tag-coral { background: var(--p-coral); color: var(--p-coral-dark); }
+    .tag-sky { background: var(--p-sky); color: var(--p-sky-dark); }
+    .tag-amber { background: var(--p-amber); color: var(--p-amber-dark); }
+    .tag-pink { background: var(--p-pink); color: var(--p-pink-dark); }
+
+    h2.chapter-title {
+      font-family: "Noto Serif JP", serif;
+      font-size: 21px;
+      line-height: 1.4;
+      margin: 0;
+      color: #232538;
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #2b2d42;
+      margin: 24px 0 10px;
+      padding-left: 12px;
+      border-left: 4px solid #9b8fe0;
+    }
+
+    h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--p-sky-dark);
+      margin: 18px 0 8px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    strong {
+      color: #1f2235;
+    }
+
+    /* Callouts & Cards */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .callout.lav { background: #f4f1fd; border-left: 4px solid #8b7cd8; }
+    .callout.mint { background: #effaf6; border-left: 4px solid #48a890; }
+    .callout.coral { background: #fff3f2; border-left: 4px solid #e07676; }
+    .callout.amber { background: #fff9eb; border-left: 4px solid #dca036; }
+    .callout.sky { background: #f0f8fe; border-left: 4px solid #599cd3; }
+
+    .callout-title {
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .mini-card {
+      background: #faf9fd;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .mini-card h4 {
+      margin-top: 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 520px;
+    }
+
+    thead th {
+      background: linear-gradient(90deg, #ebe6fa 0%, #e4f3f9 100%);
+      color: #2b2d42;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #d5cef0;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #f0eef7;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fcfbfe;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pill-lav { background: var(--p-lavender); color: var(--p-lavender-dark); }
+    .pill-mint { background: var(--p-mint); color: var(--p-mint-dark); }
+    .pill-coral { background: var(--p-coral); color: var(--p-coral-dark); }
+    .pill-sky { background: var(--p-sky); color: var(--p-sky-dark); }
+    .pill-amber { background: var(--p-amber); color: var(--p-amber-dark); }
+
+    /* Charts & Diagrams */
+    .visual-box {
+      background: #fcfbfe;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin: 18px 0;
+    }
+
+    .visual-caption {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chart-area {
+      width: 100%;
+      height: 300px;
+    }
+
+    .chart-area.tall {
+      height: 330px;
+    }
+
+    .chart-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .mermaid {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Math Box */
+    .math-card {
+      background: linear-gradient(135deg, #f7f5fe 0%, #f1f9fc 100%);
+      border: 1px solid #dcd6f7;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 14px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    /* Step Timeline */
+    .step-list {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: #fbfafd;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .step-badge {
+      background: var(--p-lavender);
+      color: var(--p-lavender-dark);
+      font-weight: 900;
+      font-size: 12px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .step-item:nth-child(2n) .step-badge { background: var(--p-mint); color: var(--p-mint-dark); }
+    .step-item:nth-child(3n) .step-badge { background: var(--p-sky); color: var(--p-sky-dark); }
+    .step-item:nth-child(4n) .step-badge { background: var(--p-pink); color: var(--p-pink-dark); }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fbf9;
+      border: 1px solid #d4f0e7;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+    }
+
+    /* Official Image Showcase */
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 16px;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin: 18px 0 20px;
+      box-shadow: 0 4px 14px rgba(43, 45, 66, 0.05);
+    }
+
+    .hero-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 2px solid var(--p-lavender);
+    }
+
+    .hero-banner {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    .img-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .img-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(43, 45, 66, 0.04);
+    }
+
+    .img-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #f3f1f8;
+    }
+
+    .img-card-cap {
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: #faf9fd;
+      border-top: 1px solid var(--border);
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--p-mint);
+      color: var(--p-mint-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px 8px 40px;
+        font-size: 14.5px;
+      }
+
+      .page-sheet,
+      .cover-sheet {
+        padding: 20px 16px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+      }
+
+      .cover-title {
+        font-size: 22px;
+      }
+
+      .cover-subtitle {
+        font-size: 14px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .two-col,
+      .chart-grid-2,
+      .img-gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        grid-template-columns: 72px 1fr;
+        gap: 12px;
+      }
+
+      .hero-icon {
+        width: 72px;
+        height: 72px;
+      }
+
+      h2.chapter-title {
+        font-size: 18px;
+      }
+
+      .chapter-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .step-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .step-badge {
+        display: inline-block;
+        width: fit-content;
+      }
+
+      .chart-area {
+        height: 260px;
+      }
+    }
+
+    /* Print A4 Optimization */
+    @media print {
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+        font-size: 11.5pt;
+      }
+      .book-wrapper {
+        max-width: 100%;
+      }
+      .page-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 4mm 2mm;
+        margin-bottom: 0;
+        page-break-after: always;
+      }
+      .page-sheet:last-child {
+        page-break-after: auto;
+      }
+      .visual-box, .callout, .step-item, .mini-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="book-wrapper">
+
+    <!-- ==================== COVER & TOC ==================== -->
+    <section class="page-sheet cover-sheet">
+      <div class="cover-badge">BUSINESS MODEL &amp; BRAND LOVE LECTURE</div>
+      <h1 class="cover-title">「物語×キャラ愛」を収益に変える<br />ビジネスモデルの作り方</h1>
+      <p class="cover-subtitle">〜『東京ディバンカー』の事業構造解剖から学ぶ、愛着形成と課金誘導のステップバイステップ〜</p>
+
+      <div class="cover-lead">
+        <strong>本講座の目的：</strong><br />
+        『東京ディバンカー』（開発・運営：ZigZaGame株式会社）を起動したときに体験する<strong>「最初に好きなキャラクターを選ばせ、そのキャラの漫画をしばらく読ませてからゲーム本編に入る」</strong>という導入設計。この裏側には、単なるゲーム開発を超えた<strong>「キャラクターへの愛着（ブランド愛）を意図的に育て、継続率と課金収益を最大化する精緻なビジネスモデル」</strong>が組み込まれています。本レポートでは、定量データ・行動経済学・数理モデルからその構造を解剖し、実践的な作り方7ステップを解説します。
+      </div>
+
+      <div class="hero-visual">
+        <img class="hero-icon" src="https://play-lh.googleusercontent.com/crL0WdmTO1ukg9WcGW_UB-UJQ95YaZ99PcVXtJBEDb3Wnt6x2brcPrLdDtKjg884mlm-Rf8BumcMkVaEmQdF=w480-h960" alt="東京ディバンカー アプリアイコン" onerror="this.style.display='none'" />
+        <img class="hero-banner" src="https://tokyodebunker.com/wp-content/uploads/2026/02/ogp.jpg" alt="東京ディバンカー 公式ビジュアル" onerror="this.src='https://tokyodebunker.com/wp-content/themes/tokyo-debunker/img/home/mv.png'" />
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card lav">
+          <div class="kpi-label">主要3作品累計売上</div>
+          <div class="kpi-value">500億円超</div>
+          <div class="kpi-sub">50〜80名の少人数体制（自社公表）</div>
+        </div>
+        <div class="kpi-card mint">
+          <div class="kpi-label">海外売上比率</div>
+          <div class="kpi-value">36%</div>
+          <div class="kpi-sub">日本64%・米19%・独3%（ST調査）</div>
+        </div>
+        <div class="kpi-card coral">
+          <div class="kpi-label">推定グローバル年商</div>
+          <div class="kpi-value">31〜47億円</div>
+          <div class="kpi-sub">国内女性向け3位圏内定着</div>
+        </div>
+        <div class="kpi-card sky">
+          <div class="kpi-label">Android累計DL数</div>
+          <div class="kpi-value">約260万</div>
+          <div class="kpi-sub">Google Play評価 4.63 / 5.0</div>
+        </div>
+      </div>
+
+      <div class="toc-box">
+        <div class="toc-title">📖 本講座の目次（書籍版ガイド）</div>
+        <ul class="toc-list">
+          <li><a href="#ch1"><span class="toc-num">第1講</span>導入 — なぜ「最初にキャラを選ばせて漫画を見せる」のか？</a></li>
+          <li><a href="#ch2"><span class="toc-num">第2講</span>『東京ディバンカー』の4層ビジネスモデル完全解剖</a></li>
+          <li><a href="#sp"><span class="toc-num">特別補講</span>「払う気のある層」への精密PMFと「広告×本編のズレ」を定着に変える技術</a></li>
+          <li><a href="#ch3"><span class="toc-num">第3講</span>キャラクターへの愛着を育て、課金へ誘導する心理メカニズム</a></li>
+          <li><a href="#ch4"><span class="toc-num">第4講</span>数理モデルで理解する「物語と愛着」の経済価値</a></li>
+          <li><a href="#ch5"><span class="toc-num">第5講</span>【実践編】ブランド愛×課金ビジネスモデルを作る7つのステップ</a></li>
+          <li><a href="#ch6"><span class="toc-num">第6講</span>【最重要の教訓】ブランド愛ビジネスを破壊する「4つの罠」と対策</a></li>
+          <li><a href="#ch7"><span class="toc-num">第7講</span>【ゼロイチ実践】『東京ディバンカー』型ゲームを1から立ち上げるステップ</a></li>
+          <li><a href="#ch8"><span class="toc-num">第8講</span>【事業応用】「心のメディテーションアプリ」をPMF・収益化するステップ</a></li>
+          <li><a href="#summary"><span class="toc-num">まとめ</span>明日から使える設計チェックリスト</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 1 ==================== -->
+    <section id="ch1" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-lav">第1講</span>
+        <h2 class="chapter-title">導入 — なぜ「最初にキャラを選ばせて漫画を見せる」のか？</h2>
+      </div>
+
+      <p>『東京ディバンカー』を起動して最初に体験するのは、複雑な操作チュートリアルや派手なバトルではなく、<strong>「最初に好きなキャラクター（推し候補）を選び、そのキャラクターが登場するフルボイスの漫画を読む」</strong>という体験です。ここには、現代のコンテンツビジネスにおける3つの戦略的意図が隠されています。</p>
+
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>1. 「ゲーマー」ではなく「漫画読者」を狙う</h4>
+          <p>Sensor Towerの分析（2025年3月）では、主要ペルソナは日・米・独すべてで<strong>「漫画・アニメ愛好家」「電子書籍リーダー」</strong>が占めています。難しい操作をしたい人ではなく、「面白い物語をスマホで読みたい大人」を顧客に定めています。</p>
+        </div>
+        <div class="mini-card">
+          <h4>2. 「自己選択」による心理的オーナーシップ</h4>
+          <p>自分でキャラを選ぶことで<strong>自己選択バイアス・イケア効果</strong>が働き、「自分が選んだ子の物語」という当事者意識が生まれます。直後にフルボイス漫画が流れることで、数分で「推し」へと昇華します。</p>
+        </div>
+      </div>
+
+      <div class="callout mint">
+        <span class="callout-title">💡 本質：ゲームの腕前ではなく「物語の続き」で引き留める</span>
+        漫画の作りが良ければ、ユーザーは「次はどうなるんだろう？」と続きが気になり、ゲーム内にとどまります。この状態を作れれば、ゲーム部分（バトルや育成）がシンプルでも、<strong>「漫画の次の話を読むための手段として、日課をこなす」</strong>という強力な継続動機が生まれます。
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図1-0：『東京ディバンカー』のキャラクター・世界観・漫画演出イメージ（公式ストア＆サイトより）</span>
+          <span class="pill pill-pink">ビジュアル参考</span>
+        </div>
+        <div class="img-gallery">
+          <div class="img-card">
+            <img src="https://tokyodebunker.com/wp-content/themes/tokyo-debunker/img/home/mv.png" alt="東京ディバンカー メインビジュアル" loading="lazy" onerror="this.closest('.img-card').style.display='none'" />
+            <div class="img-card-cap">公式サイト メインビジュアル（ダークウィックアカデミーのグールたち）</div>
+          </div>
+          <div class="img-card">
+            <img src="https://play-lh.googleusercontent.com/BIMpA51ZriRM1w7ST1_ctvrmpEKE6585N5AfrbHtssDpdFc3d11o9PCHiB-vzdTPRvsVY-fDLSscwEyLEd4UJH0=w1052-h592" alt="東京ディバンカー 公式スクリーンショット1" loading="lazy" onerror="this.closest('.img-card').style.display='none'" />
+            <div class="img-card-cap">公式ストア紹介画像①（ストーリー＆キャラクターの世界観）</div>
+          </div>
+          <div class="img-card">
+            <img src="https://play-lh.googleusercontent.com/4P0dNuJL2x5K6KN_fyPyvjbCV3kIs4jLS4LRMIy26NiI4nPWlj0OoxJIjYgD7k2qcvA0h7jWYPC-V4kwXz79aTY=w1052-h592" alt="東京ディバンカー 公式スクリーンショット2" loading="lazy" onerror="this.closest('.img-card').style.display='none'" />
+            <div class="img-card-cap">公式ストア紹介画像②（漫画×ノベル演出とキャラクター）</div>
+          </div>
+          <div class="img-card">
+            <img src="https://play-lh.googleusercontent.com/mAF3ld1JJxYRZ6CxHSJI7OCzXpsWS0JyytJjUu7YC_6fclnw8tcHs8Vt_xsezn_RSfvOgBf_VgKgpiK7SzJzXw=w1052-h592" alt="東京ディバンカー 公式スクリーンショット3" loading="lazy" onerror="this.closest('.img-card').style.display='none'" />
+            <div class="img-card-cap">公式ストア紹介画像③（育成・ゲームパートのイメージ）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図1-1：従来のゲーム導入 vs 『東京ディバンカー』の愛着導入モデル</span>
+          <span class="pill pill-lav">オンボーディング比較</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+            <!-- Traditional -->
+            <rect x="10" y="12" width="740" height="82" rx="12" fill="#fff4f4" stroke="#ffd6d6" />
+            <text x="26" y="38" font-size="13" font-weight="700" fill="#c85555">従来型ゲーム</text>
+            <rect x="140" y="28" width="130" height="48" rx="8" fill="#ffffff" stroke="#f0bebe" />
+            <text x="205" y="56" font-size="12" text-anchor="middle" fill="#2b2d42">操作チュートリアル</text>
+            <path d="M274 52 H302" stroke="#c85555" stroke-width="2" marker-end="url(#arrow-red)" />
+            <rect x="308" y="28" width="140" height="48" rx="8" fill="#ffffff" stroke="#f0bebe" />
+            <text x="378" y="56" font-size="12" text-anchor="middle" fill="#2b2d42">複雑なルール理解</text>
+            <path d="M452 52 H480" stroke="#c85555" stroke-width="2" />
+            <rect x="486" y="28" width="246" height="48" rx="8" fill="#ffe4e4" stroke="#f0bebe" />
+            <text x="609" y="56" font-size="12" font-weight="700" text-anchor="middle" fill="#c85555">非ゲーマーは疲労し早期離脱</text>
+
+            <!-- Tokyo Debunker -->
+            <rect x="10" y="112" width="740" height="86" rx="12" fill="#f3f1fd" stroke="#dcd6f7" />
+            <text x="26" y="140" font-size="13" font-weight="700" fill="#6b5ca5">東ディバ式</text>
+            <rect x="140" y="130" width="130" height="50" rx="8" fill="#ffffff" stroke="#b9aee8" />
+            <text x="205" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#2b2d42">好きなキャラを選択</text>
+            <text x="205" y="168" font-size="10.5" text-anchor="middle" fill="#6b5ca5">（自己選択バイアス）</text>
+            <path d="M274 155 H302" stroke="#6b5ca5" stroke-width="2" />
+            <rect x="308" y="130" width="150" height="50" rx="8" fill="#ffffff" stroke="#b9aee8" />
+            <text x="383" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#2b2d42">フルボイス漫画開始</text>
+            <text x="383" y="168" font-size="10.5" text-anchor="middle" fill="#2c7a67">（感情移入・没入）</text>
+            <path d="M462 155 H490" stroke="#6b5ca5" stroke-width="2" />
+            <rect x="496" y="130" width="236" height="50" rx="8" fill="#d4f0e7" stroke="#9ad9c5" />
+            <text x="614" y="152" font-size="12" font-weight="700" text-anchor="middle" fill="#2c7a67">続きが見たくて定着</text>
+            <text x="614" y="168" font-size="10.5" text-anchor="middle" fill="#2c7a67">→ 軽い放置日課へ自然誘導</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2 ==================== -->
+    <section id="ch2" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-sky">第2講</span>
+        <h2 class="chapter-title">『東京ディバンカー』の4層ビジネスモデル完全解剖</h2>
+      </div>
+
+      <p>開発元のZigZaGame株式会社は50〜80名規模（東京本社＋米国シアトル子会社）という少数精鋭ながら、主要3タイトル累計売上<strong>500億円超</strong>（自社求人公表値）を達成しています。『東京ディバンカー』は単発のアイデアではなく、<strong>4つの層が歯車のように噛み合う高収益マシン</strong>として設計されています。</p>
+
+      <div class="chart-grid-2">
+        <div class="visual-box">
+          <div class="visual-caption">
+            <span>図2-1：グローバル地域別収益シェア</span>
+            <span class="pill pill-sky">Sensor Tower調査</span>
+          </div>
+          <div id="chart-geo" class="chart-area"></div>
+        </div>
+
+        <div class="visual-box">
+          <div class="visual-caption">
+            <span>図2-2：事業規模とベンチマーク指標</span>
+            <span class="pill pill-mint">推計値含む</span>
+          </div>
+          <div class="table-wrap" style="margin: 0; border: none;">
+            <table style="min-width: 100%; font-size: 12px;">
+              <thead>
+                <tr><th>指標</th><th>数値・推計</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>国内DL順位（2024/4-12）</td><td>スクワッドRPG <strong>1位</strong> / 全体 <strong>2位</strong></td></tr>
+                <tr><td>国内月商（Game-i推計）</td><td><strong>2.2億〜3.0億G</strong>（女性向け3位圏内）</td></tr>
+                <tr><td>世界年間売上（試算）</td><td><strong>約31.2億〜46.9億円</strong></td></tr>
+                <tr><td>Android世界累計DL</td><td><strong>約260万DL</strong>（評価 4.63/5.0）</td></tr>
+                <tr><td>アプリ容量 / 体制</td><td>iOS <strong>224.2MB</strong> / 50〜80名</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図2-3：収益を最大化する「4層構造」の循環メカニズム</span>
+          <span class="pill pill-lav">構造図</span>
+        </div>
+        <div class="mermaid">
+          flowchart TD
+            L1["第1層：獲得（UA）エンジン<br/>極端なフック広告（AdMob SoV約50%）＋SNS・口コミ拡散"]
+            L2["第2層：プロダクト構造<br/>投資集中：フルボイス漫画×ノベル ／ コスト圧縮：超軽量放置コア（224MB）"]
+            L3["第3層：二重経済圏マネタイズ<br/>定着：月2回『3万ダイヤの井戸』 ／ 課金：SSR 1%・500連天井・PvP花火"]
+            L4["第4層：マルチIP量産工場<br/>エバーテイル2.0 → 東京ディバンカー → パラノイズへ共通基盤を横展開"]
+
+            L1 -->|"低CPI大量流入"| L2
+            L2 -->|"物語愛着・低負荷定着"| L3
+            L3 -->|"高LTV・利益創出"| L4
+            L4 -.->|"利益と知見を再投資"| L1
+
+            style L1 fill:#ffd9d6,stroke:#e07676,color:#2b2d42
+            style L2 fill:#d6ecfa,stroke:#599cd3,color:#2b2d42
+            style L3 fill:#dcd6f7,stroke:#8b7cd8,color:#2b2d42
+            style L4 fill:#d4f0e7,stroke:#48a890,color:#2b2d42
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>第1層（獲得エンジン）</strong>：AdMob国内スクワッドRPG広告SoV約50%（2024年7月）やAppLovin 1位などの集中投下と、ジャンル外から低CPIで集客するアービトラージ。</li>
+        <li><strong>第2層（プロダクト構造）</strong>：シナリオ（EP37〜38以上継続）・30名超の日本語声優・音楽に予算を集中し、ゲームコアは前作『エバーテイル2.0』のTU制オートバトルと放置システムを流用。英語吹替を作らず字幕対応でコスト圧縮。</li>
+        <li><strong>第3層（二重経済圏）</strong>：「無償ダイヤが増える井戸」と「1%・500連非引継ぎ天井」の共存。</li>
+        <li><strong>第4層（マルチIP量産工場）</strong>：稼げる放置＆課金エンジンを使い回し、表層の「物語とターゲット層」だけを差し替えて『パラノイズ』（2026年3月、APPLION合算推定月商5.4億円）等へ横展開。</li>
+      </ul>
+
+      <div class="callout sky">
+        <span class="callout-title">📘 用語メモ：ネット広告に詳しくない方向け「CPI」とは？</span>
+        <strong>CPI（Cost Per Install）</strong>とは、ひとことで言うと<strong>「アプリを1人にダウンロードしてもらうためにかかった広告費（1人あたりの集客コスト）」</strong>のことです。<br />
+        <span style="display:inline-block; margin-top:6px; background:#ffffff; padding:4px 10px; border-radius:6px; border:1px solid #cce5f6; font-size:13px;"><strong>計算式： 広告費 ÷ ダウンロード数 ＝ CPI</strong></span><br />
+        たとえば、広告費10万円を使って100人がダウンロードすれば <strong>CPIは1,000円</strong>、同じ10万円で1,000人がダウンロードすれば <strong>CPIは100円</strong> に下がります。<br />
+        アプリビジネスでは、<strong>「1人から将来得られる利益（LTV） ＞ 1人を集める広告費（CPI）」</strong>になって初めて黒字になります。つまり、『東京ディバンカー』がホラーなどの目を引く広告で「低CPI」を狙うのは、<strong>1人あたりの集客コストを極限まで安くして利益を出しやすくするため</strong>の合理的な戦略なのです（※なお、<strong>SoV</strong>は「その広告枠の中で自社広告が占める露出割合」、<strong>UA</strong>は「新規ユーザーの獲得」を意味します）。
+      </div>
+    </section>
+
+    <!-- ==================== SPECIAL LECTURE ==================== -->
+    <section id="sp" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-pink">特別補講</span>
+        <h2 class="chapter-title">「払う気のある層」への精密PMFと「広告×本編のズレ」を定着に変える技術</h2>
+      </div>
+
+      <p>実際にプレイすると、本作の<strong>①約10年幅にピタッと合わせたPMFの精度</strong>と、<strong>②ダウンロード特化の広告と本編のズレを文句にさせず留める技術</strong>の凄さが際立ちます。</p>
+
+      <h3>A. なぜ「約10年幅の成人女性」にピタッと刺さるのか？（セグメント×コンテンツ）</h3>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>市場</th>
+              <th>最多ボリューム年齢層</th>
+              <th>世代的・経済的背景（なぜこの10年幅なのか？）</th>
+              <th>コンテンツの刺さり方</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>日本</strong>（売上64%）</td>
+              <td><span class="pill pill-pink">35〜44歳</span></td>
+              <td>2000〜2010年代の乙女ゲー・怪異系漫画の全盛期を通過した「成熟した推し活世代」。可処分所得・決済自由度が最高水準。</td>
+              <td>甘い恋愛ではなく、伏線と謎解きのある重厚な連載漫画体験＋既存大手ゲームの「周回疲れ」からの解放（放置でOK）。</td>
+            </tr>
+            <tr>
+              <td><strong>米国・ドイツ</strong>（計22%）</td>
+              <td><span class="pill pill-sky">25〜34歳</span></td>
+              <td>デジタル漫画・アニメ配信の普及期に育った欧米の成人デジタルネイティブ層。日本IPへの課金意欲が最も高い。</td>
+              <td>実力派声優の日本語オリジナル音声＋多言語字幕で「一気読み（binge read）」する贅沢なタイパ体験。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>B. なぜ「広告と中身がズレている」のに、ユーザーは怒らず留まるのか？</h3>
+      <p>本作の広告は<strong>「低CPIでダウンロードさせること」だけに100%最適化</strong>されています。それでも即アンインストールされず定着する理由は、以下の4つの心理的転換装置にあります。</p>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図SP-1：広告と本編のズレを「定着」に変える心理転換フロー</span>
+          <span class="pill pill-coral">逆詐欺メカニズム</span>
+        </div>
+        <div style="display: grid; gap: 10px; font-size: 14px; line-height: 1.65;">
+          <div style="background:#fff1f0; border:1px solid #f6b8b8; border-radius:10px; padding:12px 16px;">
+            <strong style="color:#c85555;">入口：広告（UA特化）</strong> — ホラー・犯人探し・肉体改造など「ダウンロードさせること」に特化し、ジャンル外から低CPIで大量獲得する。
+          </div>
+          <div style="text-align:center; color:#8b7cd8; font-weight:900; font-size:16px; line-height:1;">▼</div>
+          <div style="background:#fff9eb; border:1px solid #f3d79b; border-radius:10px; padding:12px 16px;">
+            <strong style="color:#a67118;">1. 感情トーンの連続性</strong> — ゲームジャンルは違っても、「不気味さ・謎・怪異・スリル」という世界観の匂いは広告と本編で共通しているため、脳が違和感を覚えにくい。
+          </div>
+          <div style="text-align:center; color:#8b7cd8; font-weight:900; font-size:16px; line-height:1;">▼</div>
+          <div style="background:#eef7fd; border:1px solid #b5dbf3; border-radius:10px; padding:12px 16px;">
+            <strong style="color:#2e6f9e;">2. 第1印象のハイジャック</strong> — 戦闘チュートリアルや課金案内を出す前に、まず「自分で選んだ推し」のフルボイス漫画を開始し、疑念が湧く前に好奇心で意識を乗っ取る。
+          </div>
+          <div style="text-align:center; color:#8b7cd8; font-weight:900; font-size:16px; line-height:1;">▼</div>
+          <div style="background:#edf9f5; border:1px solid #a9e0ce; border-radius:10px; padding:12px 16px;">
+            <strong style="color:#2c7a67;">3. 「逆詐欺（期待値の上書き）」</strong> — 「広告はB級釣りだが、中身は声優も脚本もガチ」というクオリティの逆転により、不満が「思わぬ良作に出会えた」という好意へ反転する。
+          </div>
+          <div style="text-align:center; color:#8b7cd8; font-weight:900; font-size:16px; line-height:1;">▼</div>
+          <div style="background:#f2effd; border:1px solid #cfc5f4; border-radius:10px; padding:12px 16px;">
+            <strong style="color:#6b5ca5;">4. 心理的分離と定住</strong> — 「広告は詐欺だが物語とキャラは最高（星5）」と切り離して受け入れ、そのまま「3万ダイヤの井戸」の習慣化ループに定着する。
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図SP-2：「レビュー感情の逆説」— 文句を言いながら星5をつける心理分離</span>
+          <span class="pill pill-pink">app-ranking / ストア評価</span>
+        </div>
+        <div id="chart-sentiment" class="chart-area" style="height: 220px;"></div>
+      </div>
+
+      <div class="callout amber">
+        <span class="callout-title">⚠️ 2026年以降の応用上の注意（規制対応）</span>
+        2026年11月の英国ASA禁止裁定や日本改正景表法により、無関係な釣り広告は法的リスクが高まっています。今後新規事業に応用する際は、このメカニズムの本質である<strong>「強い感情フックで集客 → 起動直後に自己選択×良質な物語でハイジャック」</strong>という構造を保ちつつ、<strong>本編の物語で最も引きの強いシーン（クリフハンガー）を広告に切り出す</strong>手法へ進化させるのが王道です。
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3 ==================== -->
+    <section id="ch3" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-lavender tag-lav">第3講</span>
+        <h2 class="chapter-title">キャラクターへの愛着を育て、課金へ誘導する心理メカニズム</h2>
+      </div>
+
+      <p>キャラクターへの愛着（ブランド愛）は、放置しておくだけでは売上になりません。『東京ディバンカー』は、行動経済学に基づく<strong>5段階の心理ファネル</strong>と<strong>二重経済圏</strong>で愛着を課金へ変換しています。</p>
+
+      <div class="img-gallery" style="margin-bottom: 18px;">
+        <div class="img-card">
+          <img src="https://play-lh.googleusercontent.com/g1Voe8c6fYrfTBRIe-UQoEoqIOmYbdh3KrKA1v1ycTjgYIVG-mPLBxwdtvh3seP2H8bczk_iGFDLEkZk_-TPUA=w1052-h592" alt="東京ディバンカー 公式スクリーンショット4" loading="lazy" onerror="this.closest('.img-card').style.display='none'" />
+          <div class="img-card-cap">キャラクターカード・育成＆推し活イメージ（Google Play公式）</div>
+        </div>
+        <div class="img-card">
+          <img src="https://play-lh.googleusercontent.com/Djo05-2AhqnXBjocIVcXTwMLFGb5jV-Dj7FdjDsN1fb7yB6dOZbl_7LNmx8MHqdqkt37gm2fzNtWYezeQBzBBXo=w1052-h592" alt="東京ディバンカー 公式スクリーンショット5" loading="lazy" onerror="this.closest('.img-card').style.display='none'" />
+          <div class="img-card-cap">バトル・ギルド協力プレイ＆世界観イメージ（Google Play公式）</div>
+        </div>
+      </div>
+
+      <div class="callout mint">
+        <span class="callout-title">🪙 用語メモ：「ダイヤが湧く井戸（Wishing Well）」とは？</span>
+        「願いの井戸にコインを投げると願いが叶って戻ってくる」というモチーフをゲームシステムにした、<strong>月2回（毎月1日・15日前後）開催の「ダイヤ倍増イベント」</strong>です。<br />
+        手持ちのダイヤ（ガチャ用通貨）を <strong>30 → 300 → 3,000 → 30,000個</strong> の4段階（計33,330個）で井戸に投入すると、<strong>元本割れなしで即座に「1.2倍〜2.0倍」に増えて返ってきます</strong>（例：30,000個入れると最低36,000〜最大60,000個が返還）。<br />
+        現実世界で例えるなら、<strong>「月2回だけ開く、元本保証で1回20%〜100%の利子がつく超お得な貯金箱」</strong>です。そのため「30,000個を割ると利子をもらい損ねる」という心理が働き、毎日ログインして維持する強力な動機になります。
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図3-1：「ダイヤが湧く井戸」の複利ロックイン効果（4段階計33,330ダイヤ投入時）</span>
+          <span class="pill pill-mint">行動経済学×数理</span>
+        </div>
+        <div id="chart-well" class="chart-area"></div>
+      </div>
+
+      <ul>
+        <li><strong>① 習慣化アンカー（3万ダイヤの井戸）</strong>：月2回（1日・15日前後）開催。最低倍率1.2倍でも月間 <strong>+13,332ダイヤ（約67連）</strong>、中央値1.5倍なら <strong>+33,330ダイヤ（約168連）</strong>が増えます。「3万ダイヤは実質0（絶対に割らない）」という鉄則が、毎日のログインを強制します。</li>
+        <li><strong>② 初回課金の突破（フット・イン・ザ・ドア）</strong>：<strong>120円</strong>でVIP 1、<strong>1,000円（VIP 2）</strong>で10倍還元の「ダークウィック基金」、1,000円の「月間スーパーボーナス」（通常比<strong>約10.2倍効率</strong>）を用意し、最初の1円を払う心理的障壁を消します。</li>
+        <li><strong>③ 損失回避トラップ</strong>：週2回更新のSSRガチャ（排出率0.7%、<strong>500連＝99,000ダイヤ天井・非引継ぎ</strong>）で3万ダイヤを割った直後、井戸開催約1週間前に「占い猫の館（+70〜90%増量）」を差し込み、「今課金しないと井戸の権利を損する」心理を突きます。</li>
+        <li><strong>④ 社会的誇示（ホエール化）</strong>：5体完凸＋装備、VIP 12（累計120万円超）、一度に1万円以上課金するとサーバー全体に打ち上がる<strong>「花火」</strong>演出が競争と承認欲求を刺激します。</li>
+      </ul>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>顧客セグメント</th><th>課金水準目安</th><th>主な行動特性</th><th>エコシステム上の役割</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>① ストーリー無課金層</strong></td><td>0円（VIP 0）</td><td>漫画購読＋3万石井戸厳守＋放置</td><td>DAU・SNS話題性・レビュー高評価の土台</td></tr>
+            <tr><td><strong>② 計画的微課金層</strong></td><td>月1,000〜2,480円</td><td>基金・月間パス・70%超増量のみ購入</td><td>安定ベース収益源・上位層への予備軍</td></tr>
+            <tr><td><strong>③ 推し活中課金層</strong></td><td>月4,000〜5万円</td><td>推しの新SSRやコラボグッズに反応</td><td>売上の厚み・周辺物販の主購買層</td></tr>
+            <tr><td><strong>④ 競技ホエール層</strong></td><td>累計16万〜120万円超</td><td>5体完凸・PvP覇権・「花火」発射</td><td>売上の中核を支える超高ARPU層</td></tr>
+            <tr><td><strong>⑤ リセマラ・ポイ活層</strong></td><td>0〜数百円</td><td>複数サーバー引き直し・3日ログイン目的</td><td>DL数とランキング押し上げ役</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 4 ==================== -->
+    <section id="ch4" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-mint">第4講</span>
+        <h2 class="chapter-title">数理モデルで理解する「物語と愛着」の経済価値</h2>
+      </div>
+
+      <p>なぜ「漫画の面白さ」や「キャラ愛」に開発予算を集中することが経営的に正しいのか。アプリ成功方程式に落とし込むと、その数理的根拠が明確になります。</p>
+
+      <div class="math-card">
+        $$N_t = \frac{A_t}{CPI_t} + O_t + K_t V_{t-1}, \qquad V_t = R_t V_{t-1} + N_t$$
+        $$\Pi_t = V_t \times P_t \times M_t (1 - T_t) - A_t - C_t - D_t$$
+      </div>
+
+      <p>ここで、継続率 $R$ と口コミ率 $K$ は固定値ではなく、物語の魅力 $Q$・キャラ愛 $H$・報酬 $W$・操作負担 $F$ から決まる<strong>従属変数</strong>です。特に重要なのが<strong>自律成長係数 $G = R + K$</strong> であり、$G > 1$ なら広告費ゼロでも口コミと継続だけで自律成長します。</p>
+
+      <div class="math-card">
+        $$R = \sigma(aQ + bH + cW + dU - eF), \qquad K = \sigma(fQ + gH + hE), \qquad G = R + K$$
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図4-1：月間継続率 $R$ がLTVに与えるレバレッジ効果（月間限界利益175円と仮定した理論曲線）</span>
+          <span class="pill pill-mint">80%→90%でLTVは2倍</span>
+        </div>
+        <div id="chart-ltv" class="chart-area"></div>
+      </div>
+
+      <div class="callout sky">
+        <span class="callout-title">📐 結論：物語（$Q$）とキャラ愛（$H$）への投資がLTVを倍増させる</span>
+        月間継続率 $R$ が <strong>80%から90%に改善するだけで、理論モデル上のLTVはちょうど2倍</strong>になります。つまり、最初に好きなキャラを選ばせて質の高い漫画を見せる設計は、LTVを引き上げて高い広告費や制作費を回収可能にする最も合理的な投資戦略です。
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 5 ==================== -->
+    <section id="ch5" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-amber">第5講</span>
+        <h2 class="chapter-title">【実践編】ブランド愛×課金ビジネスモデルを作る7つのステップ</h2>
+      </div>
+
+      <p>新規事業やアプリで同様のモデルを作る際の最大の鉄則は、<strong>「いきなり完成品を作らず、少額の実験（PoC）で売れる根拠を測ってから投資を拡大する（実験駆動型開発）」</strong>ことです。</p>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-badge">STEP 1</div>
+          <div><strong>ターゲットと「隣接市場」を定義する</strong><br />レッドオーシャン（ヘビーゲーマー等）を避け、「物語や推しにお金を払う習慣がある大人（漫画・電子書籍読者など）」へ照準を合わせる。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 2</div>
+          <div><strong>開発前に要素別のPoC（100万円実験計画など）で検証する</strong><br />アプリを1行も書く前に、Xでのキャラ画像投稿（反応率）、Webでの漫画第1話公開（第2話遷移率）、少額広告（CTR/CPI）、試遊・試験販売で成功方程式の各変数を実測する。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 3</div>
+          <div><strong>「感情の核」と「軽量コア」を分離設計する</strong><br />物語・キャラ・声・音楽（差別化の核）に予算を集中し、システムや操作機能は徹底的に軽量化・流用して操作負担（$F$）を極小化する。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 4</div>
+          <div><strong>「自己選択×クリフハンガー」のオンボーディングを組む</strong><br />起動直後に好みの対象を選ばせ、即座に質の高い物語を開始。最も盛り上がる場面で区切り、自然な流れで日課へ誘導する。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 5</div>
+          <div><strong>リテンション・アンカー（「貯めると増える」仕組み）を実装する</strong><br />「井戸」のように一定量を維持すると定期イベントで1.2〜2倍に増える仕組みを作り、「毎日戻らないと損する」機会費用を設計する。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 6</div>
+          <div><strong>階段状の課金メニューと「損失回避トリガー」を設置する</strong><br />100〜1,000円のお得な初回体験 → 貯蓄割れ直後の増量オファー（損失回避）→ 上位層が誇示できる場（VIP・花火・ランキング）を繋ぐ。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 7</div>
+          <div><strong>PMF確認後にスケールし、公式Webストアで利益率を高める</strong><br />$LTV > CAC$ を確認したら広告を拡大。さらにスマホ新法（2025年12月施行）等を活用し、ストア手数料30%をWeb決済（3〜5%）へ圧縮して10〜20%増量特典を還元する。</div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-caption">
+          <span>図5-1：開発予算100万円でのPoC〜PMF実験配分例（段階的検証）</span>
+          <span class="pill pill-amber">実験駆動型開発</span>
+        </div>
+        <div id="chart-budget" class="chart-area" style="height: 250px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 6 & SUMMARY ==================== -->
+    <section id="ch6" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-coral">第6講</span>
+        <h2 class="chapter-title">【最重要の教訓】ブランド愛ビジネスを破壊する「4つの罠」と対策</h2>
+      </div>
+
+      <p>『東京ディバンカー』の事例は、<strong>「短期効率のロジック」と「推し活ファンダムへの敬意（パッション）」のバランスを欠いたときに起きる危機</strong>も教えてくれます。</p>
+
+      <div class="two-col">
+        <div class="callout coral" style="margin: 0;">
+          <span class="callout-title">罠1：誇大・釣り広告の規制リスク</span>
+          2026年11月の英国ASA禁止裁定や日本改正景表法の直罰規定により、本編と無関係な広告は存続リスクに。<strong>対策：</strong>『パラノイズ』のように本編のクリフハンガーを切り出す正当派シネマティック広告へ転換する。
+        </div>
+        <div class="callout coral" style="margin: 0;">
+          <span class="callout-title">罠2：SNS誤ブロック等の対話軽視</span>
+          2026年4月、1年半課金した優良ファンを誤ブロック＆空打ち謝罪し470万ビュー大炎上。<strong>対策：</strong>コミュニティ運営はコストではなく生命線。専門担当者を置き誠実に対話する。
+        </div>
+        <div class="callout amber" style="margin: 0;">
+          <span class="callout-title">罠3：高額物販の品質不良</span>
+          DIDARA BOCCHIコラボの13.2万円レザーバッグで縫製乱れ・塗装剥げが発覚し信頼毀損。<strong>対策：</strong>第三者検品（QA）の徹底と適正価格帯の設計。
+        </div>
+        <div class="callout amber" style="margin: 0;">
+          <span class="callout-title">罠4：AI疑惑とゲーム性の枯渇</span>
+          欧米ファンの生成AIへの強い拒否反応や、放置偏重によるサーバー過疎化リスク。<strong>対策：</strong>クリエイティブの透明性確保と、物語合間のPvE・サーバー統合設計。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 7 ==================== -->
+    <section id="ch7" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-lav">第7講</span>
+        <h2 class="chapter-title">【ゼロイチ実践】『東京ディバンカー』型ゲームを1から立ち上げるステップバイステップ</h2>
+      </div>
+
+      <p>もし私たちが『東京ディバンカー』のような「物語×キャラ愛×放置課金ゲーム」を1から立ち上げるとしたら、どの順番で何を作るべきでしょうか。失敗リスクを最小化する<strong>ゼロイチ立ち上げの6ステップ</strong>は以下の通りです。</p>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-badge">STEP 1</div>
+          <div><strong>課金力のある「10年幅ターゲット」を1つに絞る</strong><br />「ゲーム好き全体」ではなく、「日本の35〜44歳・漫画好きの大人」のように<strong>可処分所得と決済手段があり、既存の忙しいゲームに疲れている層</strong>を1つ特定する。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 2</div>
+          <div><strong>ゲームを作る前に「キャラと第1話漫画」だけでPoC（反応テスト）をする</strong><br />XやSNSに主要キャラの立ち絵・設定を出し、Webや動画で「第1話（フルボイス短編）」を公開。<strong>第2話への遷移率やSNS反応率</strong>が基準を超えたキャラ・世界観だけを残す。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 3</div>
+          <div><strong>超軽量な「放置・日課コア」を既成基盤で組む</strong><br />バトルや育成に巨額の開発費をかけない。オート戦闘やシンプルな資源回収など、<strong>操作負担（$F$）が極小で、本業（物語の制作）に予算の8割を割ける軽量システム</strong>を作る。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 4</div>
+          <div><strong>「推し選択 → 即フルボイス漫画」のオンボーディングを実装する</strong><br />アプリ起動直後に好きなキャラを選ばせ、チュートリアル説明より先にそのキャラの漫画を見せる。クリフハンガー（続きが気になる引き）で終わらせて日課へ繋ぐ。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 5</div>
+          <div><strong>「井戸（継続アンカー）」と「階段状課金」を組み込む</strong><br />月2回リソースが増える「井戸」で毎日のログインを習慣化させ、<strong>120円〜1,000円の超高効率パック</strong>で初課金の壁を突破させたうえで、推しガチャ・限定増量・誇示機能（ランキングや演出）を用意する。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 6</div>
+          <div><strong>本編の引きを使った広告で集客し、Webストアで利益率を上げる</strong><br />規制リスクのある釣り広告ではなく、本編漫画の最も衝撃的なシーンを広告にして低CPIで集客。定着後は公式Webストア（決済手数料3〜5%）へ誘導し、利益を次のIP開発へ再投資する。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 8 ==================== -->
+    <section id="ch8" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-mint">第8講</span>
+        <h2 class="chapter-title">【事業応用】「心のメディテーション／自己対話アプリ」をブランド愛モデルでPMF・収益化するステップ</h2>
+      </div>
+
+      <p>これまで「心の円覚寺」のイベント向けに構想してきた<strong>「自分の心の中を覗くメディテーション／コーチングアプリ（Calmのような位置づけ）」</strong>を、改良版として世に出し、PMFと課金を実現するにはどうすればよいでしょうか。</p>
+      <p>現在検討されている<strong>2つの方向性（①宗教・仏様・マンダラ等の心の平安特化 vs ②若い新入社員のビジネスメンタルケア特化）</strong>に対し、『東京ディバンカー』式のブランド愛モデルは驚くほど強力に応用できます。</p>
+
+      <h3>8.1 2つの方向性における「ブランド愛モデル」の適用比較</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較軸</th>
+              <th>方向A：仏様・マンダラ・心の平安特化（B2C・文化/癒やし型）</th>
+              <th>方向B：新入社員・ビジネスメンタルケア特化（B2C/B2B・コーチング型）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>狙うべきPMF層</strong></td>
+              <td><span class="pill pill-pink">35〜55歳の癒やし・寺社ファン層</span><br />御朱印・マインドフルネス・Calm等に関心があり、自己投資余力のある大人。</td>
+              <td><span class="pill pill-sky">22〜34歳の新社会人・若手社員（＋人事部）</span><br />人間関係や仕事のストレスを抱え、相談相手を求める層（企業福利厚生含む）。</td>
+            </tr>
+            <tr>
+              <td><strong>「キャラ愛」の核<br />（最初に選ぶ推し）</strong></td>
+              <td><strong>守護仏・導き手（お坊さん／菩薩キャラクター）</strong><br />起動時に「今の心境に合う導き手（声・マンダラ）」を選択。</td>
+              <td><strong>AI/キャラクターメンター（優しい先輩・冷静なコーチ等）</strong><br />起動時に「伴走してほしいコーチ」を選択。</td>
+            </tr>
+            <tr>
+              <td><strong>導入の「漫画・物語」</strong></td>
+              <td>選んだ導き手が語る<strong>「フルボイス法話ショート漫画／絵巻」</strong>（現代の悩みに寄り添う1〜2分の導入物語）。</td>
+              <td>選んだメンターが登場する<strong>「新入社員あるある共感漫画」</strong>（上司との摩擦や自己否定を言語化する導入）。</td>
+            </tr>
+            <tr>
+              <td><strong>「心の井戸」<br />（継続アンカー）</strong></td>
+              <td><strong>「徳（功徳）の泉／御朱印帳」</strong>：毎日3分の瞑想でポイントが貯まり、満月や縁日に倍増・特別な法話やマンダラが開く。</td>
+              <td><strong>「レジリエンス・連続ログの井戸」</strong>：毎日の内観記録でポイントが貯まり、月末に「自分の強み分析レポート」や特別コーチングが解放。</td>
+            </tr>
+            <tr>
+              <td><strong>課金への誘導方法</strong></td>
+              <td>初回お賽銭（300円）→ 月額パス（Calm型サブスク：980円）→ 高品質な円覚寺コラボお守り・写経セット等のD2C物販。</td>
+              <td>初回お試し診断（500円）→ ストレスピーク時の深掘りコーチング課金・月額プラン → <strong>法人向け福利厚生（B2B一括導入）</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>8.2 円覚寺アプリの改良・PMF・課金実現のステップバイステップ</h3>
+
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-badge">STEP 1</div>
+          <div><strong>いきなり1つに決めず「方向AとB」を少額PoCで同時テストする</strong><br />アプリを改修する前に、方向A（マンダラ×仏様の癒やし）と方向B（若手社員のメンタルケア）それぞれの<strong>「導入ショート漫画（または音声動画）＋LP」</strong>を作り、少額のSNS広告を出します。どちらが<strong>CPI（1人獲得単価）が安く、第2話・初回瞑想への遷移率が高いか</strong>を数字で比較して勝ち筋を選びます。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 2</div>
+          <div><strong>「自己選択 × 導入ストーリー」で心理的ハードルを下げる</strong><br />瞑想アプリは「いきなり目を閉じて呼吸してください」と言われると挫折しがちです。東ディバ式を取り入れ、<strong>「最初に好みの導き手（またはメンター）を選ぶ → 1〜2分の共感できるフルボイス漫画・音声物語を聴く → そのまま自然な流れで3分間の自己対話（瞑想）に入る」</strong>という導入に変えます。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 3</div>
+          <div><strong>コア機能（瞑想・コーチング）は極限まで軽量・タイパ重視にする</strong><br />忙しい大人や新入社員が毎日続けられるよう、1回3〜5分で完結する超軽量なUIにします（操作負担 $F$ を最小化）。予算とこだわりは「導き手の声（声優・語り）・音楽・マンダラ演出・脚本」という<strong>感情の核</strong>に集中させます。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 4</div>
+          <div><strong>「心の井戸（徳・連続ボーナス）」で毎日開く理由を作る</strong><br />「サボると罪悪感が湧く」のではなく、「毎日続けると月の縁日（1日・15日や満月）に心が整うご褒美（限定マンダラ、特別ボイス、自己分析レポート）が大きく返ってくる」仕組みを入れ、継続率 $R$ を80%→90%へ引き上げます。</div>
+        </div>
+        <div class="step-item">
+          <div class="step-badge">STEP 5</div>
+          <div><strong>「愛着が育ったタイミング」で階段状に課金を案内する</strong><br />① まずは<strong>初回限定のお試し（300〜500円）</strong>で心理的壁を越えてもらう。<br />② 推しの導き手の限定ボイスや、悩み別の深掘りコーチング（例：「眠れない夜用」「人間関係が限界のとき用」）を<strong>月額サブスク（Calm型の安定収益）</strong>で提供する。<br />③ 方向Aなら円覚寺のイベント連動や高品質なお守り・マンダラアート（検品徹底）、方向Bなら<strong>企業の健康経営・新入社員研修パッケージ（B2B）</strong>へ展開し、LTVを一気に跳ね上げます。</div>
+        </div>
+      </div>
+
+      <div class="callout mint">
+        <span class="callout-title">🌿 まとめ：瞑想アプリにおける「ブランド愛」の最大の強み</span>
+        Calmのような機能的瞑想アプリは「ただの道具」になりがちで、飽きられるとすぐ解約されます。しかし、東ディバ式の<strong>「最初に選んだ導き手（キャラ）への愛着」と「心を覗く物語の続き」</strong>を掛け合わせれば、ユーザーは「機能」ではなく<strong>「この導き手に会いに来るため」「心の物語の続きを歩むため」</strong>にアプリを開き続け、結果として高いPMFと持続的な課金が実現します。
+      </div>
+    </section>
+
+    <!-- ==================== SUMMARY ==================== -->
+    <section id="summary" class="page-sheet">
+      <div class="chapter-header">
+        <span class="chapter-tag tag-sky">まとめ</span>
+        <h2 class="chapter-title">明日から使える設計チェックリスト</h2>
+      </div>
+      <ul class="checklist">
+        <li><span class="check-icon">✓</span><div><strong>ターゲット明確化：</strong>競合ひしめく既存市場ではなく、「物語や推しにお金を払う隣接市場（漫画・電子書籍読者等）」を狙っているか？</div></li>
+        <li><span class="check-icon">✓</span><div><strong>事前PoC：</strong>アプリ本体の開発前に、キャラ画像・第1話漫画・ショート動画で反応（第2話遷移率等）を測定したか？</div></li>
+        <li><span class="check-icon">✓</span><div><strong>初期体験（自己選択×物語）：</strong>起動直後に「自分で選んだ対象」の物語が始まり、操作説明より先に感情のフックを作れているか？</div></li>
+        <li><span class="check-icon">✓</span><div><strong>軽量コア：</strong>システムや操作は極限まで軽くし、「物語の続きを見たい」という動機を邪魔していないか？</div></li>
+        <li><span class="check-icon">✓</span><div><strong>継続アンカー：</strong>毎日ログインして一定リソースを維持すると得をする「貯蓄・複利の仕組み（井戸モデル）」があるか？</div></li>
+        <li><span class="check-icon">✓</span><div><strong>課金階段と誇示：</strong>100〜1,000円のお得な初回体験から、損失回避トリガー、上位層が誇示できる場（VIP・花火）まで繋がっているか？</div></li>
+        <li><span class="check-icon">✓</span><div><strong>ブランド信頼の維持：</strong>誇大広告に頼らず、SNS運営やグッズ品質において「作品とファンを大切にする誠実さ」を貫けているか？</div></li>
+      </ul>
+
+      <div class="footer-note">
+        本HTMLレポートは『東京ディバンカーの事業構造分析.md』『ZigZaGameの開発ゲーム調査.md』『ChatGPT-インフォグラフィックス作成依頼-20261129-2006.md』および解説講座の統合版です。PCではA4書籍レイアウト、スマートフォンではレスポンシブ表示に最適化されています。
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. KaTeX Render
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+
+      // 2. Mermaid Init
+      if (window.mermaid) {
+        mermaid.initialize({
+          startOnLoad: true,
+          theme: "base",
+          themeVariables: {
+            fontFamily: "Noto Sans JP, sans-serif",
+            fontSize: "12px",
+            primaryColor: "#f3f1fd",
+            primaryBorderColor: "#a799e0",
+            lineColor: "#7e789c"
+          },
+          flowchart: {
+            useMaxWidth: true,
+            htmlLabels: true,
+            curve: "basis"
+          }
+        });
+      }
+
+      // 3. ECharts Instances
+      const charts = [];
+
+      // Chart 1: Geo Share
+      const geoEl = document.getElementById("chart-geo");
+      if (geoEl && window.echarts) {
+        const cGeo = echarts.init(geoEl);
+        cGeo.setOption({
+          tooltip: { trigger: "item", formatter: "{b}: {c}%" },
+          legend: { bottom: 0, textStyle: { fontSize: 11, color: "#4a4e69" } },
+          color: ["#a799e0", "#82c4e6", "#9ad9c5", "#f6b8b8", "#f7d488", "#d8dce6"],
+          series: [{
+            name: "収益シェア",
+            type: "pie",
+            radius: ["42%", "70%"],
+            center: ["50%", "43%"],
+            itemStyle: { borderRadius: 6, borderColor: "#fff", borderWidth: 2 },
+            label: { show: true, formatter: "{b}\n{c}%", fontSize: 11 },
+            data: [
+              { value: 64, name: "日本" },
+              { value: 19, name: "米国" },
+              { value: 3, name: "ドイツ" },
+              { value: 1.5, name: "シンガポール" },
+              { value: 1.5, name: "韓国" },
+              { value: 11, name: "その他海外" }
+            ]
+          }]
+        });
+        charts.push(cGeo);
+      }
+
+      // Chart 2: Review Sentiment Paradox
+      const sentEl = document.getElementById("chart-sentiment");
+      if (sentEl && window.echarts) {
+        const cSent = echarts.init(sentEl);
+        cSent.setOption({
+          tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+          legend: { bottom: 0, textStyle: { fontSize: 11 } },
+          grid: { left: "3%", right: "4%", top: "14%", bottom: "22%", containLabel: true },
+          xAxis: { type: "value", max: 100, axisLabel: { formatter: "{value}%" } },
+          yAxis: { type: "category", data: ["レビュー本文感情\n(app-ranking)", "ストア総合評価\n(5点満点換算)"] },
+          series: [
+            { name: "不満・ネガティブ", type: "bar", stack: "total", color: "#f6b8b8", label: { show: true, formatter: "{c}%" }, data: [51, 0] },
+            { name: "怒り", type: "bar", stack: "total", color: "#f28f8f", label: { show: true, formatter: "{c}%" }, data: [24, 0] },
+            { name: "喜び・高評価率", type: "bar", stack: "total", color: "#9ad9c5", label: { show: true, formatter: "{c}%" }, data: [25, 92.6] }
+          ]
+        });
+        charts.push(cSent);
+      }
+
+      // Chart 3: Wishing Well Economics
+      const wellEl = document.getElementById("chart-well");
+      if (wellEl && window.echarts) {
+        const cWell = echarts.init(wellEl);
+        cWell.setOption({
+          tooltip: { trigger: "axis" },
+          legend: { bottom: 0, textStyle: { fontSize: 11 } },
+          grid: { left: "3%", right: "4%", top: "14%", bottom: "20%", containLabel: true },
+          xAxis: {
+            type: "category",
+            data: ["最低保証\n(1.20倍)", "保守的実態\n(1.35倍)", "中央値想定\n(1.50倍)", "高運気帯\n(1.60倍)", "理論上限\n(2.00倍)"],
+            axisLabel: { fontSize: 11 }
+          },
+          yAxis: [
+            { type: "value", name: "月間純増ダイヤ", axisLabel: { fontSize: 10 } },
+            { type: "value", name: "500連天井(か月)", min: 0, max: 9, axisLabel: { fontSize: 10 } }
+          ],
+          series: [
+            {
+              name: "月間純増ダイヤ（月2回）",
+              type: "bar",
+              barWidth: "42%",
+              itemStyle: { color: "#a799e0", borderRadius: [6, 6, 0, 0] },
+              data: [13332, 23331, 33330, 39996, 66660]
+            },
+            {
+              name: "500連天井到達期間（か月）",
+              type: "line",
+              yAxisIndex: 1,
+              smooth: true,
+              symbolSize: 8,
+              lineStyle: { width: 3, color: "#599cd3" },
+              itemStyle: { color: "#599cd3" },
+              data: [7.4, 4.2, 3.0, 2.5, 1.5]
+            }
+          ]
+        });
+        charts.push(cWell);
+      }
+
+      // Chart 4: Retention R vs LTV Leverage
+      const ltvEl = document.getElementById("chart-ltv");
+      if (ltvEl && window.echarts) {
+        const cLtv = echarts.init(ltvEl);
+        const rVals = [50, 60, 70, 75, 80, 85, 90, 95];
+        const ltvVals = rVals.map(r => Math.round(175 / (1 - r / 100)));
+        cLtv.setOption({
+          tooltip: { trigger: "axis", formatter: "継続率 {b}% → 理論LTV: {c}円" },
+          grid: { left: "4%", right: "4%", top: "14%", bottom: "14%", containLabel: true },
+          xAxis: { type: "category", data: rVals, name: "月間継続率(%)", nameLocation: "middle", nameGap: 24 },
+          yAxis: { type: "value", name: "理論LTV（円）" },
+          series: [{
+            name: "理論LTV（限界利益175円/月仮定）",
+            type: "line",
+            smooth: true,
+            symbolSize: 8,
+            lineStyle: { width: 3.5, color: "#48a890" },
+            itemStyle: { color: "#2c7a67" },
+            areaStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "rgba(154, 217, 197, 0.55)" },
+                { offset: 1, color: "rgba(154, 217, 197, 0.05)" }
+              ])
+            },
+            data: ltvVals,
+            markPoint: {
+              data: [
+                { name: "80%", coord: [4, 875], value: "875円" },
+                { name: "90%", coord: [6, 1750], value: "1,750円(2倍)" }
+              ],
+              itemStyle: { color: "#a799e0" }
+            }
+          }]
+        });
+        charts.push(cLtv);
+      }
+
+      // Chart 5: 100万円実験予算配分
+      const budEl = document.getElementById("chart-budget");
+      if (budEl && window.echarts) {
+        const cBud = echarts.init(budEl);
+        cBud.setOption({
+          tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: "{b}: {c}万円" },
+          grid: { left: "3%", right: "6%", top: "8%", bottom: "10%", containLabel: true },
+          xAxis: { type: "value", name: "予算（万円）" },
+          yAxis: {
+            type: "category",
+            data: ["予備費", "市場調査", "コンセプト制作", "SNS・広告実験", "PoC開発", "PMF検証・改善", "MVP開発"]
+          },
+          series: [{
+            type: "bar",
+            barWidth: "56%",
+            label: { show: true, position: "right", formatter: "{c}万円", fontSize: 11 },
+            data: [
+              { value: 5, itemStyle: { color: "#d8dce6" } },
+              { value: 5, itemStyle: { color: "#d6ecfa" } },
+              { value: 10, itemStyle: { color: "#dcd6f7" } },
+              { value: 15, itemStyle: { color: "#ffd9d6" } },
+              { value: 15, itemStyle: { color: "#fff0cc" } },
+              { value: 20, itemStyle: { color: "#d4f0e7" } },
+              { value: 30, itemStyle: { color: "#9ad9c5" } }
+            ]
+          }]
+        });
+        charts.push(cBud);
+      }
+
+      // Responsive Resize
+      window.addEventListener("resize", function () {
+        charts.forEach(c => c.resize());
+      });
+    });
+  </script>
+</body>
+</html>
