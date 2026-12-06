@@ -48,6 +48,8 @@ jobs:
           npm --prefix kokoroniwa-next run build
           mkdir -p ./dist/haco
           cp -r ./kokoroniwa-next/dist/* ./dist/haco/
+          mkdir -p ./dist/giji-ai
+          cp -r ./giji-ai/* ./dist/giji-ai/
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

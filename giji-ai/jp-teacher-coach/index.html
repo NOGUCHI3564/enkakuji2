@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#17182b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="静真コーチ" />
+  <link rel="manifest" href="./assets/manifest-rF-I4eKC.json" />
+  <link rel="icon" href="./assets/icon-Dap50YXf.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./assets/icon-Dap50YXf.svg" />
+  <title>日本語教員試験コーチ — 静真</title>
+  <style>
+    :root {
+      --bg: #0b0c14;
+      --shell: #131522;
+      --card: #1b1e30;
+      --card2: #23273e;
+      --border: rgba(255,255,255,0.09);
+      --text: #f1f3fa;
+      --muted: #98a0bc;
+      --accent: #a78bfa;
+      --accent-soft: rgba(167,139,250,0.16);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Hiragino Sans", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    /* スマホ縦長シェル（キーボード表示時も高さ追従） */
+    .phone-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #17182b 0%, var(--shell) 30%);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* トップバー */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px 8px;
+    }
+    .topbar-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* 2タブ切替 */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 0 14px 10px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #f3ecff;
+    }
+
+    /* タブ本体 */
+    .pane {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      padding: 0 14px 10px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pane.active { display: flex; }
+
+    /* キャラクター前面ステージ（タップで雑談・正解時演出付き） */
+    .char-stage {
+      flex-shrink: 0;
+      position: relative;
+      height: 185px;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: radial-gradient(circle at 50% 25%, rgba(167,139,250,0.3), #141628 75%);
+      border: 1px solid rgba(167,139,250,0.34);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      transition: height 0.2s ease, border-color 0.25s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .char-stage.joy {
+      border-color: rgba(52,211,153,0.75);
+      box-shadow: 0 0 22px rgba(52,211,153,0.22);
+    }
+    .char-stage.care {
+      border-color: rgba(251,191,36,0.65);
+    }
+    .phone-shell.kb-open .char-stage {
+      height: 84px;
+    }
+    .char-aura {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(167,139,250,0.34) 0%, rgba(167,139,250,0) 70%);
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: auraPulse 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes auraPulse {
+      0%, 100% { transform: translateX(-50%) scale(0.96); opacity: 0.5; }
+      50% { transform: translateX(-50%) scale(1.08); opacity: 0.85; }
+    }
+    .char-portrait {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transform-origin: bottom center;
+      animation: gentleBreathe 5.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45));
+    }
+    .char-stage.joy .char-portrait {
+      animation: softNod 0.38s ease-out 1, gentleBreathe 5.2s ease-in-out 0.4s infinite;
+    }
+    @keyframes gentleBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes softNod {
+      0% { transform: translateY(0); }
+      45% { transform: translateY(-5px); }
+      100% { transform: translateY(0); }
+    }
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .fx-particle {
+      position: absolute;
+      font-size: 18px;
+      animation: floatUp 1.05s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(12px) scale(0.7); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-58px) scale(1.15); }
+    }
+    .tap-hint {
+      position: absolute;
+      bottom: 7px;
+      right: 10px;
+      font-size: 10px;
+      color: rgba(233,221,255,0.65);
+      background: rgba(15,16,28,0.55);
+      padding: 2px 7px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .char-overlay-top {
+      position: absolute;
+      top: 9px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .coach-name-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15,16,28,0.72);
+      color: #e9ddff;
+      border: 1px solid rgba(167,139,250,0.4);
+      backdrop-filter: blur(4px);
+    }
+    .bond-pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15,16,28,0.72);
+      color: #f9a8d4;
+      border: 1px solid rgba(244,114,182,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    /* 静真のセリフ吹き出し（4択のすぐ下に配置して視線を自然に誘導） */
+    .speech-bubble {
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(135deg, rgba(167,139,250,0.15), rgba(27,30,48,0.98));
+      border: 1px solid rgba(167,139,250,0.36);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    .speech-bubble.pop {
+      animation: fadeSlideUp 0.26s ease-out;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .speech-speaker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin-bottom: 4px;
+    }
+    .coach-speech {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.7;
+      color: #f4f5fc;
+      white-space: pre-line;
+    }
+
+    /* 4択問題カード */
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .q-domain {
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--card2);
+    }
+    .q-text {
+      margin: 0 0 14px;
+      font-size: 16px;
+      line-height: 1.68;
+      font-weight: 500;
+    }
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      transition: 0.14s;
+    }
+    .choice-btn:active:not(:disabled) { transform: scale(0.99); }
+    .choice-btn:disabled { cursor: default; }
+    .choice-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .choice-btn.correct { border-color: var(--ok); background: rgba(52,211,153,0.14); }
+    .choice-btn.correct .choice-num { background: var(--ok); color: #052e16; }
+    .choice-btn.wrong { border-color: var(--bad); background: rgba(248,113,113,0.14); }
+    .choice-btn.wrong .choice-num { background: var(--bad); color: #450a0a; }
+
+    /* 回答後の次へエリア（参考メモは必要な人だけ開く折りたたみ） */
+    .result-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .ref-details {
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .ref-details summary {
+      cursor: pointer;
+      list-style: none;
+      display: inline-block;
+      padding: 4px 2px;
+      color: #b7bfe0;
+    }
+    .ref-details summary::-webkit-details-marker { display: none; }
+    .explain-text {
+      margin: 8px 0 4px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+      font-size: 14px;
+      line-height: 1.65;
+      color: #d7dcf2;
+    }
+    .next-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #fff;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 下部：ワンタップ文句バー＋コメント入力欄（キーボード直上に固定） */
+    .composer-wrap {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background: rgba(19,21,34,0.98);
+      padding: 7px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .quick-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .q-chip {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #cbd5f5;
+      cursor: pointer;
+    }
+    .q-chip:active { border-color: var(--accent); background: var(--accent-soft); }
+    .composer {
+      display: flex;
+      gap: 8px;
+    }
+    .composer input {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .composer input:focus { outline: none; border-color: var(--accent); }
+    .send-btn {
+      background: var(--accent);
+      color: #161129;
+      border: none;
+      border-radius: 999px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 記憶グラフタブ */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .stat-val { font-size: 19px; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #dfe3f6;
+    }
+    #graphCanvas {
+      width: 100%;
+      height: 240px;
+      border-radius: 10px;
+      background: #0e101b;
+      display: block;
+    }
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .domain-bars { display: flex; flex-direction: column; gap: 7px; }
+    .d-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+    .d-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .d-fill { height: 100%; border-radius: 999px; }
+
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: #f3ecff; font-weight: 600; }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 140px;
+      overflow-y: auto;
+      font-size: 11.5px;
+    }
+    .log-item {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--card2);
+      color: #cfd5ec;
+    }
+    .reset-btn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid rgba(248,113,113,0.35);
+      color: #fca5a5;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-oMA8RobA.js"></script>
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="topbar">
+      <div class="topbar-title">日本語教員試験 × 静真</div>
+      <div style="display:flex; gap:6px;">
+        <button id="voiceToggleBtn" class="icon-btn">🗣️ 声: OFF</button>
+        <button id="sfxToggleBtn" class="icon-btn">🔔 効果音</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="study">学習</button>
+      <button class="tab-btn" data-tab="graph">記憶グラフ</button>
+    </nav>
+
+    <!-- タブ1：学習（上から下へ自然な視線：静真 → 問題＆4択 → 静真の返事＆次へ） -->
+    <section id="pane-study" class="pane active">
+      <div id="charStage" class="char-stage" title="タップすると静真が話しかけてくれます">
+        <div class="char-aura"></div>
+        <img class="char-portrait" src="./assets/char_butler-DgGkYY3n.jpg" alt="静真" onerror="this.style.display='none'" />
+        <div id="fxLayer" class="fx-layer"></div>
+        <div class="char-overlay-top">
+          <span class="coach-name-pill">静真</span>
+          <span id="bondPill" class="bond-pill">♥ 絆 Lv.1</span>
+        </div>
+        <span class="tap-hint">タップでひとこと</span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="q-meta">
+          <span id="qDomainTag" class="q-domain"></span>
+          <span id="qMetaRight"></span>
+        </div>
+        <p id="qText" class="q-text"></p>
+        <div id="choicesBox" class="choices"></div>
+
+        <div id="speechBubble" class="speech-bubble">
+          <div class="speech-speaker">静真</div>
+          <p id="coachSpeech" class="coach-speech"></p>
+        </div>
+
+        <div id="resultBox" class="result-box">
+          <details id="refDetails" class="ref-details">
+            <summary>📖 詳しい参考メモを見る</summary>
+            <p id="explainText" class="explain-text"></p>
+          </details>
+          <button id="nextBtn" class="next-btn">次の問題へ →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- タブ2：記憶グラフ＆設定 -->
+    <section id="pane-graph" class="pane">
+      <div class="stats-row">
+        <div class="stat-box">
+          <div id="statTotal" class="stat-val">0</div>
+          <div class="stat-lbl">累計解答</div>
+        </div>
+        <div class="stat-box">
+          <div id="statAcc" class="stat-val">-</div>
+          <div class="stat-lbl">正答率</div>
+        </div>
+        <div class="stat-box">
+          <div id="statStreak" class="stat-val">0</div>
+          <div class="stat-lbl">連続正解</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">知識・弱点グラフ</div>
+        <canvas id="graphCanvas" width="380" height="240"></canvas>
+        <div class="legend">
+          <span><i class="dot" style="background:#64748b"></i>未学習</span>
+          <span><i class="dot" style="background:#f87171"></i>弱点</span>
+          <span><i class="dot" style="background:#fbbf24"></i>学習中</span>
+          <span><i class="dot" style="background:#34d399"></i>定着</span>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">静真が学習した「あなたの好みベクトル」</div>
+        <div id="userVecBars" class="domain-bars"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">コーチング知能（オンライン強化学習）</div>
+        <div id="brainStatus" style="font-size:11.5px; color:var(--muted); margin-bottom:8px;"></div>
+        <div id="policyBars" class="domain-bars"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">5区分 習熟度</div>
+        <div id="domainBars" class="domain-bars"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">出題モード</div>
+        <div class="mode-pills">
+          <button class="pill active" data-mode="adaptive">おすすめ復習</button>
+          <button class="pill" data-mode="weak">弱点集中</button>
+          <button class="pill" data-mode="quick3">軽め3問</button>
+          <button class="pill" data-mode="all">順番通り</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">コーチ判断ログ（No-LLM 記録）</div>
+        <div id="logList" class="log-list"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">ブラウザ内 0円リアルタイム音声（ONNX 実験）</div>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 8px; line-height:1.5;">
+          WebGPU / WASM でモデルをブラウザ内に読み込み、サーバー代 0円でリアルタイム音声生成する速度を計測できます。
+        </p>
+        <a href="./onnx_tts_lab.html" style="display:block; text-align:center; text-decoration:none; padding:9px; border-radius:10px; background:var(--accent-soft); border:1px solid var(--accent); color:#e9ddff; font-size:12.5px; font-weight:600;">
+          🧪 ONNX ブラウザ音声ラボを開く
+        </a>
+      </div>
+
+      <button id="resetBtn" class="reset-btn">学習記憶をリセット</button>
+    </section>
+
+    <!-- 下部：ワンタップ文句＆コメント入力（スマホ標準の音声入力対応） -->
+    <div id="composerBar" class="composer-wrap">
+      <div class="quick-bar">
+        <button class="q-chip" data-quick="ヒントちょうだい">💡 ヒント</button>
+        <button class="q-chip" data-quick="もう無理、ちょっと文句言いたい">😤 文句言う</button>
+        <button class="q-chip" data-quick="今日は疲れて眠い">😫 疲れた</button>
+        <button class="q-chip" data-quick="ちょっと人生相談聞いてくれる？">☕ 人生相談</button>
+      </div>
+      <div class="composer">
+        <input id="consultInput" type="text" enterkeyhint="send" placeholder="相談・文句・人生相談もOK（スマホ音声入力可）" />
+        <button id="consultBtn" class="send-btn">送信</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./model_ja.js"></script>
+  <script src="./questions.js"></script>
+  <script src="./coach.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -50,7 +50,7 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        navigateFallbackDenylist: [/\.html$/, /\/haco(\/|$)/, /\/ai-boyfriend(\/|$)/],
+        navigateFallbackDenylist: [/\.html$/, /\/haco(\/|$)/, /\/ai-boyfriend(\/|$)/, /\/giji-ai(\/|$)/],
         globPatterns: ['**/*.{js,css,html,svg,png,json,mp3}'],
       },
     }),

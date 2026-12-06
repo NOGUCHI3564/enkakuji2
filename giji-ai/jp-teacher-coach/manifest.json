@@ -1,0 +1,19 @@
+{
+  "name": "日本語教員試験コーチ — 静真",
+  "short_name": "静真コーチ",
+  "description": "LLMを使わず記憶グラフとオンライン強化学習で寄り添う日本語教員試験AIコーチ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0c14",
+  "theme_color": "#17182b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
